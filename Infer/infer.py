@@ -63,7 +63,7 @@ _FALLBACK_MODEL_CFG = {
     'num_time_buckets': NUM_TIME_BUCKETS,
     'rank_mixer_mode': 'full',
     'use_rank_mixer_moe': False,
-    'rank_mixer_moe_num_experts': 8,
+    'rank_mixer_moe_num_experts': 4,
     'rank_mixer_moe_top_k': 2,
     'use_rope': False,
     'rope_base': 10000.0,
@@ -313,7 +313,7 @@ def load_model_state_strict(
             diag_parts.append(f"--- Missing keys ({len(missing)}) ---")
             for prefix, keys in sorted(by_prefix.items()):
                 if len(keys) <= 3:
-                    diag_parts.extend(f"  {prefix}: {keys}")
+                    diag_parts.append(f"  {prefix}: {keys}")
                 else:
                     diag_parts.append(f"  {prefix}: {len(keys)} keys (e.g. {keys[0]}, {keys[1]}, ...)")
 
@@ -672,12 +672,13 @@ def main() -> None:
     model.eval()
     logging.info("Model loaded successfully")
 
+    _test_kw = {'prefetch_factor': 2} if num_workers > 0 else {}
     test_loader = DataLoader(
         test_dataset,
         batch_size=None,
         num_workers=num_workers,
-        prefetch_factor=2,
         pin_memory=torch.cuda.is_available(),
+        **_test_kw,
     )
 
     all_probs = []

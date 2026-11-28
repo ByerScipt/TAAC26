@@ -150,10 +150,8 @@ def build_calendar_feature_ids(
     hour = (local_timestamps % 86400) // 3600 + 1
     day_of_week = (local_timestamps // 86400 + 3) % 7 + 1
     dt = local_timestamps.astype('datetime64[s]').astype('datetime64[D]')
-    day_of_month = np.array([
-        int(str(d).split('-')[2]) if str(d) != 'NaT' else 0
-        for d in dt
-    ], dtype=np.int64)
+    month_start = dt.astype('datetime64[M]').astype('datetime64[D]')
+    day_of_month = np.where(np.isnat(dt), 0, (dt - month_start).astype(np.int64) + 1)
 
     return hour.astype(np.int64), day_of_week.astype(np.int64), day_of_month.astype(np.int64)
 
@@ -707,15 +705,16 @@ def get_pcvr_data(
     total_rgs = len(rg_info)
 
     n_valid_rgs = max(1, int(total_rgs * valid_ratio))
-    n_train_rgs = total_rgs - n_valid_rgs
+    valid_start_rg = total_rgs - n_valid_rgs
+    n_train_rgs = valid_start_rg
 
-    # train_ratio 只截取训练 Row Group 的前缀部分。
+    # train_ratio 只截取训练 Row Group 的前缀部分，不改变末尾验证集范围。
     if train_ratio < 1.0:
         n_train_rgs = max(1, int(n_train_rgs * train_ratio))
         logging.info(f"train_ratio={train_ratio}: using {n_train_rgs} train Row Groups")
 
     train_rows = sum(r[2] for r in rg_info[:n_train_rgs])
-    valid_rows = sum(r[2] for r in rg_info[n_train_rgs:])
+    valid_rows = sum(r[2] for r in rg_info[valid_start_rg:])
 
     logging.info(f"Row Group split: {n_train_rgs} train ({train_rows} rows), "
                  f"{n_valid_rgs} valid ({valid_rows} rows)")
@@ -750,7 +749,7 @@ def get_pcvr_data(
         seq_max_lens=seq_max_lens,
         shuffle=False,
         buffer_batches=0,
-        row_group_range=(n_train_rgs, total_rgs),
+        row_group_range=(valid_start_rg, total_rgs),
         clip_vocab=clip_vocab,
         clean_dense_nonfinite=clean_dense_nonfinite,
     )

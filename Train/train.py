@@ -4,9 +4,10 @@ Usage:
     python train.py [--num_epochs 10] [--batch_size 256] ...
 
 Environment variables (take precedence over CLI flags):
-    TRAIN_DATA_PATH  Training data directory (*.parquet + schema.json)
-    TRAIN_CKPT_PATH  Checkpoint output directory
-    TRAIN_LOG_PATH   Log directory
+    TRAIN_DATA_PATH       Training data directory (*.parquet + schema.json)
+    TRAIN_CKPT_PATH       Checkpoint output directory
+    TRAIN_LOG_PATH        Log directory
+    TRAIN_TF_EVENTS_PATH  TensorBoard event output directory
 """
 
 import os
@@ -58,6 +59,8 @@ def parse_args() -> argparse.Namespace:
                         help='Checkpoint output directory (env: TRAIN_CKPT_PATH)')
     parser.add_argument('--log_dir', type=str, default=None,
                         help='Log directory (env: TRAIN_LOG_PATH)')
+    parser.add_argument('--tf_events_dir', type=str, default='./tf_events',
+                        help='TensorBoard event output directory (env: TRAIN_TF_EVENTS_PATH)')
 
     # Training hyperparameters.
     parser.add_argument('--batch_size', type=int, default=256,
@@ -181,7 +184,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--reinit_cardinality_threshold', type=int, default=0,
                         help='Cardinality threshold used by the re-init strategy: '
                              'Embeddings whose vocab_size exceeds this value are reset '
-                             'at each epoch end (0 = never reset any Embedding)')
+                             'at each epoch end (0 = reset all Embeddings with vocab_size > 0; '
+                             'set < 0 to disable reset)')
 
     # Embedding construction control.
     parser.add_argument('--emb_skip_threshold', type=int, default=0,
@@ -259,7 +263,7 @@ def parse_args() -> argparse.Namespace:
     args.data_dir = os.environ.get('TRAIN_DATA_PATH', args.data_dir)
     args.ckpt_dir = os.environ.get('TRAIN_CKPT_PATH', args.ckpt_dir)
     args.log_dir = os.environ.get('TRAIN_LOG_PATH', args.log_dir)
-    args.tf_events_dir = os.environ.get('TRAIN_TF_EVENTS_PATH')
+    args.tf_events_dir = os.environ.get('TRAIN_TF_EVENTS_PATH', args.tf_events_dir)
 
     return args
 

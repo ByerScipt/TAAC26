@@ -1,7 +1,7 @@
 step,date,experiment,source,key_change,local_auc,local_loss,online_auc,online_delta
 0,2026-04-25,baseline,TAAC2026/main,Official PyTorch baseline,0.86219,0.22466,0.812646,
-1,2026-04-27,bf16_amp,TAAC2026/Speed-up,Enable BF16 mixed precision training,0.86247,0.22444,0.81223,
-2,2026-04-28,recency_dense,TAAC2026/recency_v1,Add per-domain recency and sequence length dense features,0.8619777,0.224132,0.814566,0.001920
+1,2026-04-27,bf16_amp,TAAC2026/Speed-up,Enable BF16 mixed precision training,0.86247,0.22444,0.81223,-0.000416
+2,2026-04-28,recency_dense,TAAC2026/recency_v1,Add per-domain recency and sequence length dense features,0.8619777,0.224132,0.814566,0.002336
 3,2026-04-30,tuple_tokens,TAAC2026/tokenization,Add shared tuple tokenization for fields 62-66,0.864002,0.22274,0.816017,0.001451
 4,2026-05-08,calendar_tokens,TAAC2026/seq_calendar_no_month_year,Add sequence calendar tokens without month-of-year,0.8655957,0.221923,0.821676,0.005659
 5,2026-05-09,time_din,TAAC2026/din_mlp,Condition DIN sequence pooling on current time,0.8666739,0.2227302,0.825175,0.003499

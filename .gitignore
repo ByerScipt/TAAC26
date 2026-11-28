@@ -1,1 +1,8 @@
 _*
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.venv/
+*.pt
+tf_events/

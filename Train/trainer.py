@@ -131,11 +131,14 @@ class PCVRHyFormerRankingTrainer:
         self._top_k_best_records: List[Dict[str, Any]] = []
 
         # AMP (Automatic Mixed Precision)
-        self.use_amp: bool = use_amp
+        self.use_amp: bool = bool(use_amp and self.device.type == 'cuda')
         self._amp_dtype_str: str = amp_dtype
         self._amp_dtype = torch.bfloat16 if amp_dtype == 'bf16' else torch.float16
+        # GradScaler is only required for FP16; BF16 shares FP32's exponent range.
         self.scaler: Optional[torch.amp.GradScaler] = (
-            torch.amp.GradScaler('cuda', enabled=use_amp) if use_amp else None
+            torch.amp.GradScaler('cuda', enabled=True)
+            if (self.use_amp and self._amp_dtype == torch.float16)
+            else None
         )
 
         logging.info(f"PCVRHyFormerRankingTrainer loss_type={loss_type}, "
@@ -681,13 +684,17 @@ class PCVRHyFormerRankingTrainer:
             # Reference: KuaiShou Tech., "MultiEpoch: Reusing Training Data
             # for Click-Through Rate Prediction",
             # https://arxiv.org/pdf/2305.19531
-            if epoch >= self.reinit_sparse_after_epoch and self.sparse_optimizer is not None:
+            if (
+                epoch >= self.reinit_sparse_after_epoch
+                and self.reinit_cardinality_threshold >= 0
+                and self.sparse_optimizer is not None
+            ):
                 # Snapshot Adagrad state per parameter via data_ptr, so state
                 # of low-cardinality embeddings can be preserved across rebuild.
                 old_state: Dict[int, Any] = {}
                 for group in self.sparse_optimizer.param_groups:
                     for p in group['params']:
-                        if p.data_ptr() in self.sparse_optimizer.state:
+                        if p in self.sparse_optimizer.state:
                             old_state[p.data_ptr()] = self.sparse_optimizer.state[p]
 
                 reinit_ptrs = self.model.reinit_high_cardinality_params(self.reinit_cardinality_threshold)
@@ -742,10 +749,10 @@ class PCVRHyFormerRankingTrainer:
             if self.sparse_optimizer is not None:
                 self.sparse_optimizer.zero_grad()
 
-        # Use AMP autocast when enabled, nullcontext otherwise
+        # Use AMP autocast when enabled on CUDA, nullcontext otherwise
         amp_ctx = (
             torch.amp.autocast('cuda', dtype=self._amp_dtype)
-            if self.scaler is not None
+            if self.use_amp
             else contextlib.nullcontext()
         )
         with amp_ctx:
