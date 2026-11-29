@@ -21,17 +21,9 @@ PCVRHyFormer 基线，线上 AUC 从 `0.812646` 提升至 `0.830774`。
 
 ## Final Model
 
-```mermaid
-flowchart LR
-  U["User & Item Non-Seq Feats"] --> RM["RankMixer NS Tokenizer (5 User + 2 Item) + Typed UserDenseFusion (1)"]
-  S["4 Behavior Domains (seq_a..d) + Bucketed Time Gaps"] --> Q["Multi-Scale Queries (3 Horizons x 4 Domains)"]
-  T["Current Calendar (Hour / DoW / DoM)"] --> KV["Per-Domain Time KV Token"]
-  RM --> H["Stacked MultiSeqHyFormer Blocks (Per-Token FFN, Dense EMA, q_dropout x3)"]
-  Q --> H
-  S --> H
-  KV --> H
-  H --> O["Concat Q Tokens -> Output MLP -> pCVR Logit (Focal Loss)"]
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="TAAC 2026 Multi-Scale PCVRHyFormer Architecture" width="100%">
+</p>
 
 The final model uses three queries for each behavior domain (`num_queries=3`) to capture short-,
 medium-, and long-term history. Behavior tokens include bucketed time gaps. A
