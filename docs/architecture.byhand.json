@@ -1850,18 +1850,31 @@
           ]
         },
         {
+          "text": "    return F.silu(self._fallback_dense(user_dense)).unsqueeze(1)  # Baseline single dense linear",
+          "line": 1457,
+          "nodeIds": [
+            "user_dense"
+          ],
+          "mod": "user_dense_fusion",
+          "when": "off"
+        },
+        {
           "text": "    stat_v = torch.log1p(stat_v.float().clamp(min=0.0, max=1.5e9)).to(dtype=stat_v.dtype)",
           "line": 1464,
           "nodeIds": [
             "stat_62_66"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         },
         {
           "text": "    stat_repr = F.silu(self._stat_head(stat_v))",
           "line": 1469,
           "nodeIds": [
             "stat_62_66"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         },
         {
           "text": "    quantile_repr = F.silu(self._quantile_head(self._pack_quantile_tracks(user_dense)))  # Conv1d",
@@ -1869,6 +1882,8 @@
           "nodeIds": [
             "quant_89_91"
           ],
+          "mod": "user_dense_fusion",
+          "when": "on",
           "jump": {
             "file": "TAAC26/Train/model.py",
             "line": 1338
@@ -1879,28 +1894,36 @@
           "line": 1477,
           "nodeIds": [
             "ads_87"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         },
         {
           "text": "    sum_repr = F.silu(self._sum_head(F.normalize(sum_v, p=2, dim=-1, eps=1e-6)))",
           "line": 1484,
           "nodeIds": [
             "sum_61"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         },
         {
           "text": "    merged = torch.cat([sum_repr, ads_repr, stat_repr, quantile_repr], dim=-1)  # (B, 256)",
           "line": 1489,
           "nodeIds": [
             "ud_cat"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         },
         {
           "text": "    return F.silu(self._fuse_proj(merged)).unsqueeze(1)  # -> (B, 1, 64)",
           "line": 1491,
           "nodeIds": [
             "ud_fuse"
-          ]
+          ],
+          "mod": "user_dense_fusion",
+          "when": "on"
         }
       ]
     },
@@ -1919,8 +1942,8 @@
           ]
         },
         {
-          "text": "    # x = seq_item_emb + 65-bucket log_gap + (hour, dow, dom) calendar emb",
-          "line": 1,
+          "text": "    # 65-bucket time_gap (dataset.py:656) + build_calendar_feature_ids (dataset.py:140)",
+          "line": 140,
           "nodeIds": [
             "seq_emb"
           ],
@@ -1928,12 +1951,12 @@
           "when": "on",
           "jump": {
             "file": "TAAC26/Train/dataset.py",
-            "line": 1
+            "line": 140
           }
         },
         {
-          "text": "    # x = seq_item_emb (no seq-side calendar tokens)",
-          "line": 1,
+          "text": "    # seq_item_emb + 65-bucket log_gap (dataset.py:656, no seq-side calendar tokens)",
+          "line": 656,
           "nodeIds": [
             "seq_emb"
           ],
@@ -1941,7 +1964,7 @@
           "when": "off",
           "jump": {
             "file": "TAAC26/Train/dataset.py",
-            "line": 1
+            "line": 656
           }
         },
         {
@@ -2016,18 +2039,42 @@
           ]
         },
         {
-          "text": "    # Cutoffs: ceil(0.10*L), ceil(0.70*L), L -> Short / Mid / Full horizon",
+          "text": "    cutoff_0 = torch.ceil(valid_len * 0.10).long().clamp(min=1)  # Short 10%",
           "line": 521,
           "nodeIds": [
-            "q_short",
-            "q_mid",
+            "q_short"
+          ],
+          "mod": "multi_scale_q",
+          "when": "on",
+          "jump": {
+            "file": "TAAC26/Train/model.py",
+            "line": 521
+          }
+        },
+        {
+          "text": "    cutoff_1 = torch.ceil(valid_len * 0.70).long().clamp(min=1)  # Mid 70%",
+          "line": 522,
+          "nodeIds": [
+            "q_mid"
+          ],
+          "mod": "multi_scale_q",
+          "when": "on",
+          "jump": {
+            "file": "TAAC26/Train/model.py",
+            "line": 522
+          }
+        },
+        {
+          "text": "    cutoff_2 = valid_len.long().clamp(min=1)                      # Full 100%",
+          "line": 523,
+          "nodeIds": [
             "q_long"
           ],
           "mod": "multi_scale_q",
           "when": "on",
           "jump": {
             "file": "TAAC26/Train/model.py",
-            "line": 517
+            "line": 523
           }
         },
         {

@@ -1491,16 +1491,31 @@
       panIntoViewIfNeeded(nodeId);
     }
     syncDetailForSelection(nodeId);
-    updateHighlights(scrollCode);
+    const doScrollCode = source !== 'code' && (Boolean(scrollCode) || source === 'detail');
+    const doScrollDetail = source !== 'detail';
+    updateHighlights(doScrollCode, doScrollDetail);
   }
 
   function clearSelection() {
     state.selectedId = null;
     closeDetailPane();
-    updateHighlights(false);
+    updateHighlights(false, false);
   }
 
-  function highlightLinesInContainer(container, selectedId, parentOf, fallbackToAncestor, scrollIntoView) {
+  function scrollPaneToRow(scrollPane, rowEl) {
+    if (!scrollPane || !rowEl) return;
+    const paneRect = scrollPane.getBoundingClientRect();
+    const rowRect = rowEl.getBoundingClientRect();
+    if (paneRect.height <= 0) return;
+    const targetTop =
+      scrollPane.scrollTop +
+      (rowRect.top - paneRect.top) -
+      scrollPane.clientHeight / 2 +
+      rowRect.height / 2;
+    scrollPane.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  }
+
+  function highlightLinesInContainer(container, scrollPane, selectedId, parentOf, fallbackToAncestor, scrollIntoView) {
     if (!container) return;
     const lines = container.querySelectorAll('.code-line');
     let matchId = selectedId;
@@ -1530,11 +1545,11 @@
       if (hit && !firstMatched) firstMatched = lineEl;
     }
     if (scrollIntoView && firstMatched) {
-      firstMatched.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      scrollPaneToRow(scrollPane, firstMatched);
     }
   }
 
-  function updateHighlights(scrollCode) {
+  function updateHighlights(scrollCode, scrollDetail) {
     if (!state.svgEl) return;
     const allNodes = state.svgEl.querySelectorAll('.node, .group');
     for (const el of allNodes) {
@@ -1574,8 +1589,8 @@
       }
     }
 
-    highlightLinesInContainer(codePre, state.selectedId, state.parentOf, true, scrollCode);
-    highlightLinesInContainer(detailPre, state.selectedId, state.parentOf, false, scrollCode);
+    highlightLinesInContainer(codePre, rightPane, state.selectedId, state.parentOf, true, scrollCode);
+    highlightLinesInContainer(detailPre, detailPane, state.selectedId, state.parentOf, false, scrollDetail);
   }
 
   const PY_KEYWORDS = new Set([
@@ -1695,6 +1710,7 @@
       closeDetailPane();
       return;
     }
+    if (detailPane) detailPane.scrollTop = 0;
     if (detailTitle) {
       detailTitle.textContent = snip.title || state.detailId;
     }
