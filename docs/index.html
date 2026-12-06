@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAAC 2026 pCVR · PCVRHyFormer (ByHand)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="split-row">
+    <div id="left-pane" class="pane left-pane" tabindex="0">
+      <div id="zoom-pill" class="zoom-pill" role="toolbar" aria-label="Zoom controls">
+        <button id="btn-zoom-out" type="button" title="Zoom out (-)">−</button>
+        <button id="btn-zoom-fit" type="button" title="Fit to panel (0)">100%</button>
+        <button id="btn-zoom-in" type="button" title="Zoom in (+)">+</button>
+      </div>
+      <div id="diagram-canvas" class="diagram-canvas"></div>
+    </div>
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical"></div>
+    <div id="right-pane" class="pane right-pane">
+      <pre id="code-pre" class="code-pre"></pre>
+    </div>
+  </div>
+  <script>window.__BYHAND_WEB__ = {"dataUrl":"./architecture.byhand.json","githubRepo":"ByerScipt/TAAC26","branch":"main","repoPrefix":"TAAC26/","title":"TAAC 2026 pCVR · PCVRHyFormer (ByHand)"};</script>
+  <script src="./app.js"></script>
+</body>
+</html>

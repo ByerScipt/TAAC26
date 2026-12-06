@@ -22,7 +22,14 @@ PCVRHyFormer 基线，线上 AUC 从 `0.812646` 提升至 `0.830774`。
 ## Final Model
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="TAAC 2026 Multi-Scale PCVRHyFormer Architecture" width="100%">
+  <a href="https://byerscipt.github.io/TAAC26/">
+    <img src="assets/architecture.svg" alt="TAAC 2026 Multi-Scale PCVRHyFormer Architecture" width="460">
+  </a>
+  <br>
+  <sub>
+    <a href="https://byerscipt.github.io/TAAC26/"><strong>Open Interactive Diagram &amp; PyTorch Code Sync ↗</strong></a>
+    · Click blocks to expand, toggle <code>Baseline</code> vs <code>Final</code>, and jump to source lines
+  </sub>
 </p>
 
 The final model uses three queries for each behavior domain (`num_queries=3`) to capture short-,

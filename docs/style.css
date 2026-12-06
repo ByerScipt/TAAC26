@@ -1,0 +1,733 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.split-row {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pane {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-pane {
+  width: 50%;
+  background: #ffffff;
+  outline: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.left-pane.panning {
+  cursor: grabbing;
+}
+
+.splitter {
+  width: 5px;
+  flex: 0 0 5px;
+  height: 100%;
+  background: transparent;
+  border-left: 1px solid #e5e7eb;
+  cursor: col-resize;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+  z-index: 20;
+}
+
+.splitter:hover,
+.splitter.dragging {
+  border-left-color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.right-pane {
+  flex: 1 1 50%;
+  background: #ffffff;
+  overflow: auto;
+}
+
+.right-pane::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.right-pane::-webkit-scrollbar-thumb {
+  background: #d8dee4;
+  border-radius: 4px;
+}
+
+.right-pane::-webkit-scrollbar-thumb:hover {
+  background: #afb8c1;
+}
+
+/* Floating top-left Preset Pill (Baseline vs Final) */
+.mod-pill {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+  padding: 2px 5px;
+  gap: 3px;
+}
+
+.mod-pill button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #57606a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 22px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.mod-pill button:hover {
+  background: #f3f4f6;
+}
+
+.mod-pill button.is-active-base {
+  background: #eef2f6;
+  color: #1f2328;
+  font-weight: 600;
+}
+
+.mod-pill button.is-active-final {
+  background: #fef3e2;
+  color: #9a4d0f;
+  font-weight: 600;
+}
+
+.mod-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-base {
+  background: #94a3b8;
+}
+
+.dot-custom {
+  background: #d97706;
+}
+
+.mod-count {
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: #8c959f;
+  padding: 0 6px 0 4px;
+  border-left: 1px solid #e5e7eb;
+}
+
+/* Floating top-right Zoom pill */
+.zoom-pill {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+  padding: 2px 4px;
+  gap: 2px;
+}
+
+.zoom-pill button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #24292f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.zoom-pill button:hover {
+  background: #f3f4f6;
+}
+
+#btn-zoom-fit {
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+  color: #57606a;
+}
+
+.diagram-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.diagram-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#viewport.fit-animate {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* SVG Typography & Edges */
+.io-label {
+  font-size: 11px;
+  font-style: italic;
+  fill: #6e7781;
+  text-anchor: middle;
+}
+
+.edge-path {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge-skip {
+  stroke: #6e7781;
+  stroke-width: 1.15;
+}
+
+.edge-dot {
+  fill: #64748b;
+}
+
+.edge-label {
+  font-size: 9.5px;
+  fill: #6e7781;
+  text-anchor: middle;
+}
+
+/* Semantic Pastel Families */
+.node,
+.group {
+  cursor: pointer;
+}
+
+.node .hit,
+.group > .group-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.node .face {
+  stroke-width: 1.15;
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+.node.is-expandable .face {
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.055));
+}
+
+.group > .group-box {
+  fill: #ffffff;
+  stroke-width: 1.25;
+}
+
+.group > .group-header-bg {
+  stroke: none;
+}
+
+.group > .group-header-line {
+  stroke: #eef0f3;
+  stroke-width: 1;
+}
+
+.group > .group-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: #1f2328;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.group > .group-title .group-sub {
+  font-size: 10px;
+  font-weight: 400;
+  fill: #6e7781;
+}
+
+.node .label {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: #1f2328;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.node .params {
+  font-size: 9.5px;
+  fill: #6e7781;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.node .op-symbol {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #1f2328;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.op-glyph {
+  fill: none;
+  stroke: #24292f;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.expand-chevron {
+  fill: none;
+  stroke: #8c959f;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* True SVG Math Typesetting */
+.math-var {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 13px;
+  fill: #1f2328;
+  pointer-events: none;
+}
+
+.math-sup {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: #1f2328;
+}
+
+.math-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-size: 11.5px;
+  fill: #1f2328;
+  pointer-events: none;
+}
+
+.math-line {
+  fill: none;
+  stroke: #1f2328;
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Families (Calm Baseline Swiss Palette) */
+.fam-embedding .face {
+  fill: #f9dce4;
+  stroke: #c97a92;
+}
+.fam-embedding.group > .group-box {
+  stroke: #c97a92;
+}
+.fam-embedding.group > .group-header-bg {
+  fill: #fcf0f3;
+}
+
+.fam-linear .face,
+.fam-output .face {
+  fill: #daf0ea;
+  stroke: #4e9689;
+}
+.fam-linear.group > .group-box,
+.fam-output.group > .group-box {
+  stroke: #4e9689;
+}
+.fam-linear.group > .group-header-bg,
+.fam-output.group > .group-header-bg {
+  fill: #eef8f5;
+}
+
+.fam-attention .face {
+  fill: #f1ecfb;
+  stroke: #8b6bc6;
+}
+.fam-attention.group > .group-box {
+  stroke: #9478cc;
+}
+.fam-attention.group > .group-header-bg {
+  fill: #f7f4fc;
+}
+
+.fam-conv .face {
+  fill: #e2f3e6;
+  stroke: #559668;
+}
+.fam-conv.group > .group-box {
+  stroke: #559668;
+}
+.fam-conv.group > .group-header-bg {
+  fill: #eff8f1;
+}
+
+.fam-activation .face {
+  fill: #e5effc;
+  stroke: #5282c4;
+}
+.fam-activation.group > .group-box {
+  stroke: #5282c4;
+}
+.fam-activation.group > .group-header-bg {
+  fill: #f0f6fd;
+}
+
+.fam-structure .face {
+  fill: #f2f3f5;
+  stroke: #8b949e;
+}
+.fam-structure.group > .group-box {
+  stroke: #8b949e;
+}
+.fam-structure.group > .group-header-bg {
+  fill: #f6f8fa;
+}
+
+.fam-op .face {
+  fill: #ffffff;
+  stroke: #4b5563;
+}
+
+/* Warm Amber Custom Signature (Self-Developed Modifications, Zero Text Tag) */
+.node.is-custom .face {
+  fill: #fff4e5;
+  stroke: #d97706;
+}
+
+.node.is-custom.fam-op .face {
+  fill: #fff7ed;
+  stroke: #d97706;
+}
+
+.group.is-custom > .group-box {
+  stroke: #d97706;
+}
+
+.group.is-custom > .group-header-bg {
+  fill: #fef3e2;
+}
+
+/* Ghosted Additive Off State */
+.node.is-ghosted .face {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+  stroke-dasharray: 3.5 2.5;
+}
+
+.node.is-ghosted .label,
+.node.is-ghosted .params {
+  opacity: 0.45;
+}
+
+/* Micro -/+ Toggle Button on Custom Nodes */
+.mod-btn {
+  cursor: pointer;
+}
+
+.mod-btn-bg {
+  fill: #ffffff;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.08));
+}
+
+.mod-btn.is-on .mod-btn-bg {
+  stroke: #d97706;
+}
+
+.mod-btn.is-off .mod-btn-bg {
+  stroke: #94a3b8;
+}
+
+.mod-btn.is-on:hover .mod-btn-bg {
+  fill: #fef3e2;
+}
+
+.mod-btn.is-off:hover .mod-btn-bg {
+  fill: #f1f5f9;
+}
+
+.mod-btn-glyph {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.mod-btn.is-on .mod-btn-glyph {
+  stroke: #b45309;
+}
+
+.mod-btn.is-off .mod-btn-glyph {
+  stroke: #475569;
+}
+
+/* Activation Mini-Plots */
+.mini-box {
+  fill: rgba(255, 255, 255, 0.65);
+  stroke: rgba(82, 130, 196, 0.28);
+  stroke-width: 0.8;
+}
+
+.mini-axis {
+  stroke: #94a3b8;
+  stroke-width: 0.75;
+}
+
+.mini-asymptote {
+  stroke: #cbd5e1;
+  stroke-width: 0.7;
+  stroke-dasharray: 2 2;
+}
+
+.mini-fill {
+  fill: rgba(47, 102, 176, 0.12);
+  stroke: none;
+}
+
+.mini-curve {
+  fill: none;
+  stroke: #2f66b0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mini-bar-peak {
+  fill: #2f66b0;
+}
+
+.mini-bar {
+  fill: #7ca6dc;
+}
+
+/* Selection & Bidirectional Sync Highlights */
+.node.sel .face {
+  fill: #fff8c5 !important;
+  stroke: #d4a72c !important;
+  stroke-width: 1.8px !important;
+}
+
+.group.sel > .group-box {
+  stroke: #d4a72c !important;
+  stroke-width: 1.9px !important;
+}
+
+.group.sel > .group-header-bg {
+  fill: #fff8c5 !important;
+}
+
+.node.code-sel .face {
+  fill: #ddf4ff !important;
+  stroke: #218bff !important;
+  stroke-width: 1.8px !important;
+}
+
+.group.code-sel > .group-box {
+  stroke: #218bff !important;
+  stroke-width: 1.9px !important;
+}
+
+.group.code-sel > .group-header-bg {
+  fill: #ddf4ff !important;
+}
+
+/* Floating Enter Hint Pill in SVG */
+.hint-pill-bg {
+  fill: rgba(255, 255, 255, 0.97);
+  stroke: #d0d7de;
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.11));
+}
+
+.hint-pill-text {
+  font-size: 11px;
+  fill: #57606a;
+  pointer-events: none;
+}
+
+.hint-pill-bold {
+  font-weight: 600;
+  fill: #1f2328;
+}
+
+/* Right Code Pane */
+.code-pre {
+  margin: 0;
+  padding: 20px 0 48px 0;
+  font-family: "SF Mono", Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.64;
+  tab-size: 4;
+  color: #1f2328;
+}
+
+.code-line {
+  display: flex;
+  align-items: baseline;
+  padding: 0 14px 0 0;
+  min-height: 20px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+}
+
+.code-line.is-custom-line {
+  background: rgba(254, 243, 226, 0.42);
+  border-left-color: rgba(217, 119, 6, 0.45);
+}
+
+.code-line.linked {
+  cursor: pointer;
+}
+
+.code-line.linked:hover {
+  background: #f6f8fa;
+}
+
+.code-line.is-custom-line.linked:hover {
+  background: rgba(254, 243, 226, 0.72);
+}
+
+.code-line.sel {
+  background: #fff8c5 !important;
+  border-left-color: #d4a72c !important;
+}
+
+.code-line.sel:hover {
+  background: #fff3b0 !important;
+}
+
+.code-ln {
+  display: inline-block;
+  width: 44px;
+  flex: 0 0 44px;
+  padding-right: 12px;
+  text-align: right;
+  color: #8c959f;
+  user-select: none;
+  font-size: 11.5px;
+}
+
+.code-text {
+  flex: 1 1 auto;
+}
+
+.src-jump {
+  margin-left: 12px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  color: #6e7781;
+  background: #f6f8fa;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  user-select: none;
+  flex: 0 0 auto;
+  opacity: 0.45;
+  transition: opacity 0.12s ease, color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.code-line:hover .src-jump,
+.code-line.sel .src-jump {
+  opacity: 1;
+}
+
+.src-jump:hover {
+  color: #0969da;
+  border-color: #218bff;
+  background: #ddf4ff;
+}
+
+/* Syntax Highlighting */
+.tok-kw {
+  color: #1f2328;
+  font-weight: 700;
+}
+
+.tok-cls {
+  color: #953800;
+  font-weight: 600;
+}
+
+.tok-fn {
+  color: #8250df;
+}
+
+.tok-num {
+  color: #0550ae;
+}
+
+.tok-str {
+  color: #0a3069;
+}
+
+.tok-cmt {
+  color: #6e7781;
+  font-style: italic;
+}
+
+.tok-self {
+  color: #cf222e;
+}
+
+.error-banner {
+  padding: 20px;
+  color: #cf222e;
+  font-family: monospace;
+  white-space: pre-wrap;
+}
