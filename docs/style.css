@@ -738,8 +738,8 @@ body {
 }
 
 .code-line.is-custom-line {
-  background: rgba(254, 243, 226, 0.42);
-  border-left-color: rgba(217, 119, 6, 0.45);
+  background: rgba(254, 243, 226, 0.16);
+  border-left-color: rgba(217, 119, 6, 0.24);
 }
 
 .code-line.linked {
@@ -751,7 +751,7 @@ body {
 }
 
 .code-line.is-custom-line.linked:hover {
-  background: rgba(254, 243, 226, 0.72);
+  background: rgba(254, 243, 226, 0.34);
 }
 
 .code-line.sel {
