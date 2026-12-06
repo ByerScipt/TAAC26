@@ -1094,16 +1094,9 @@
   // ---------------- Browser Webview Runtime ----------------
   const vscode = typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : null;
 
-  const appEl = document.getElementById('app');
   const leftPane = document.getElementById('left-pane');
   const rightPane = document.getElementById('right-pane');
   const splitter = document.getElementById('splitter');
-  const splitterDetail = document.getElementById('splitter-detail');
-  const detailPane = document.getElementById('detail-pane');
-  const detailTitle = document.getElementById('detail-title');
-  const detailJump = document.getElementById('detail-jump');
-  const detailClose = document.getElementById('detail-close');
-  const detailPre = document.getElementById('detail-pre');
   const canvasEl = document.getElementById('diagram-canvas');
   const codePre = document.getElementById('code-pre');
   const btnOut = document.getElementById('btn-zoom-out');
@@ -1117,7 +1110,6 @@
     parentOf: {},
     selectedId: null,
     selectSource: 'diagram',
-    detailId: null,
     layout: null,
     zoom: 1,
     panX: 0,
@@ -1385,11 +1377,9 @@
       state.activeMods.add(modId);
     }
     state.parentOf = collectParentMap(state.data, state.activeMods);
-    syncDetailForSelection(state.selectedId);
     rerenderPreservingAnchor(anchorNodeId || state.selectedId, () => {
       renderModPill();
       renderCodePane();
-      renderDetailPane();
       renderDiagram();
     });
   }
@@ -1401,11 +1391,9 @@
       for (const m of state.data.mods) state.activeMods.add(m.id);
     }
     state.parentOf = collectParentMap(state.data, state.activeMods);
-    syncDetailForSelection(state.selectedId);
     rerenderPreservingAnchor(state.selectedId || 'root', () => {
       renderModPill();
       renderCodePane();
-      renderDetailPane();
       renderDiagram();
     });
   }
@@ -1420,7 +1408,6 @@
     }
     state.selectedId = nodeId;
     state.selectSource = 'diagram';
-    syncDetailForSelection(nodeId);
     rerenderPreservingAnchor(nodeId, () => renderDiagram());
   }
 
@@ -1438,51 +1425,10 @@
     return changed;
   }
 
-  function resolveDetailId(nodeId) {
-    if (!nodeId || !state.data || !state.data.snippets) return null;
-    const parent = state.parentOf[nodeId];
-    if (!parent || parent === 'root' || !state.expanded.has(parent)) {
-      return null;
-    }
-    const def = resolveNodeDef(nodeId, state.data.nodes, state.activeMods);
-    if (def && def.detail && state.data.snippets[def.detail]) {
-      return def.detail;
-    }
-    const pDef = resolveNodeDef(parent, state.data.nodes, state.activeMods);
-    if (pDef && pDef.detail && state.data.snippets[pDef.detail]) {
-      return pDef.detail;
-    }
-    return null;
-  }
-
-  function syncDetailForSelection(nodeId) {
-    const nextDetailId = resolveDetailId(nodeId);
-    const wasOpen = Boolean(state.detailId);
-    if (nextDetailId !== state.detailId) {
-      state.detailId = nextDetailId;
-      if (appEl) {
-        appEl.classList.toggle('has-detail', Boolean(nextDetailId));
-      }
-      renderDetailPane();
-      if (!wasOpen && nextDetailId && nodeId) {
-        requestAnimationFrame(() => panIntoViewIfNeeded(nodeId));
-      }
-    }
-  }
-
-  function closeDetailPane() {
-    if (!state.detailId) return;
-    state.detailId = null;
-    if (appEl) {
-      appEl.classList.remove('has-detail');
-    }
-    if (detailPre) detailPre.innerHTML = '';
-  }
-
   function selectNode(nodeId, source, scrollCode) {
     state.selectedId = nodeId;
     state.selectSource = source;
-    if (source === 'code' || source === 'detail') {
+    if (source === 'code') {
       const anchor = findVisibleAnchor(nodeId);
       const expandedAny = expandAncestors(nodeId);
       if (expandedAny) {
@@ -1490,16 +1436,12 @@
       }
       panIntoViewIfNeeded(nodeId);
     }
-    syncDetailForSelection(nodeId);
-    const doScrollCode = source !== 'code' && (Boolean(scrollCode) || source === 'detail');
-    const doScrollDetail = source !== 'detail';
-    updateHighlights(doScrollCode, doScrollDetail);
+    updateHighlights(source !== 'code' && Boolean(scrollCode));
   }
 
   function clearSelection() {
     state.selectedId = null;
-    closeDetailPane();
-    updateHighlights(false, false);
+    updateHighlights(false);
   }
 
   function scrollPaneToRow(scrollPane, rowEl) {
@@ -1549,7 +1491,7 @@
     }
   }
 
-  function updateHighlights(scrollCode, scrollDetail) {
+  function updateHighlights(scrollCode) {
     if (!state.svgEl) return;
     const allNodes = state.svgEl.querySelectorAll('.node, .group');
     for (const el of allNodes) {
@@ -1562,7 +1504,7 @@
     if (state.selectedId) {
       const target = state.svgEl.querySelector(`[data-id="${CSS.escape(state.selectedId)}"]`);
       if (target) {
-        target.classList.add(state.selectSource === 'code' || state.selectSource === 'detail' ? 'code-sel' : 'sel');
+        target.classList.add(state.selectSource === 'code' ? 'code-sel' : 'sel');
         const def = resolveNodeDef(state.selectedId, state.data.nodes, state.activeMods);
         const box = state.layout && state.layout.boxes[state.selectedId];
         if (def && def.expandable && box && hintLayer) {
@@ -1590,7 +1532,6 @@
     }
 
     highlightLinesInContainer(codePre, rightPane, state.selectedId, state.parentOf, true, scrollCode);
-    highlightLinesInContainer(detailPre, detailPane, state.selectedId, state.parentOf, false, scrollDetail);
   }
 
   const PY_KEYWORDS = new Set([
@@ -1703,37 +1644,6 @@
     renderCodeLinesInto(codePre, (state.data && state.data.code) || [], { sourceTag: 'code', baseLine: 1 });
   }
 
-  function renderDetailPane() {
-    if (!detailPre || !state.detailId || !state.data || !state.data.snippets) return;
-    const snip = state.data.snippets[state.detailId];
-    if (!snip) {
-      closeDetailPane();
-      return;
-    }
-    if (detailPane) detailPane.scrollTop = 0;
-    if (detailTitle) {
-      detailTitle.textContent = snip.title || state.detailId;
-    }
-    if (detailJump) {
-      if (snip.file) {
-        const shortFile = snip.file.split('/').slice(-2).join('/');
-        detailJump.textContent = `↗ ${shortFile}:${snip.line || 1}`;
-        detailJump.style.display = 'inline-block';
-        detailJump.onclick = (e) => {
-          e.stopPropagation();
-          openSourceLocation(snip.file, snip.line || 1);
-        };
-      } else {
-        detailJump.style.display = 'none';
-        detailJump.onclick = null;
-      }
-    }
-    renderCodeLinesInto(detailPre, snip.lines || [], {
-      sourceTag: 'detail',
-      baseLine: snip.startLine || 1
-    });
-  }
-
   function loadData(data) {
     state.data = data;
     state.activeMods = defaultActiveMods(data);
@@ -1746,7 +1656,6 @@
       }
     }
     state.selectedId = null;
-    closeDetailPane();
     renderModPill();
     renderCodePane();
     renderDiagram();
@@ -1815,50 +1724,22 @@
     }
   });
 
-  if (detailClose) {
-    detailClose.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeDetailPane();
-    });
-  }
-
-  let splittingMode = null;
+  let splitting = false;
   splitter.addEventListener('mousedown', (e) => {
     e.preventDefault();
-    splittingMode = 'main';
+    splitting = true;
     splitter.classList.add('dragging');
   });
-  if (splitterDetail) {
-    splitterDetail.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      splittingMode = 'detail';
-      splitterDetail.classList.add('dragging');
-    });
-  }
   window.addEventListener('mousemove', (e) => {
-    if (!splittingMode || !appEl) return;
-    const totalW = Math.max(400, window.innerWidth);
-    if (splittingMode === 'main') {
-      if (state.detailId) {
-        const leftPct = Math.max(22, Math.min(62, (e.clientX / totalW) * 100));
-        appEl.style.setProperty('--detail-left-w', `${leftPct.toFixed(2)}%`);
-      } else {
-        const leftPct = Math.max(25, Math.min(75, (e.clientX / totalW) * 100));
-        appEl.style.setProperty('--left-w', `${leftPct.toFixed(2)}%`);
-      }
-    } else if (splittingMode === 'detail' && state.detailId) {
-      const leftW = leftPane.getBoundingClientRect().width;
-      const midPx = Math.max(180, e.clientX - leftW - 5);
-      const maxMidPx = Math.max(180, totalW - leftW - 220);
-      const midPct = Math.max(15, Math.min((maxMidPx / totalW) * 100, (midPx / totalW) * 100));
-      appEl.style.setProperty('--detail-mid-w', `${midPct.toFixed(2)}%`);
-    }
+    if (!splitting) return;
+    const pct = Math.max(25, Math.min(75, (e.clientX / window.innerWidth) * 100));
+    leftPane.style.width = `${pct.toFixed(2)}%`;
+    rightPane.style.flex = `1 1 ${(100 - pct).toFixed(2)}%`;
   });
   window.addEventListener('mouseup', () => {
-    if (splittingMode) {
-      splittingMode = null;
+    if (splitting) {
+      splitting = false;
       splitter.classList.remove('dragging');
-      if (splitterDetail) splitterDetail.classList.remove('dragging');
     }
   });
 

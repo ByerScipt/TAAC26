@@ -132,8 +132,7 @@
           "to": "ns_cat",
           "kind": "data"
         }
-      ],
-      "detail": "ns_tokenizer"
+      ]
     },
     "user_ns": {
       "label": "User NS",
@@ -168,8 +167,7 @@
           "to": "u_proj",
           "kind": "data"
         }
-      ],
-      "detail": "ns_tokenizer"
+      ]
     },
     "u_emb": {
       "label": "Sparse Emb",
@@ -179,8 +177,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1245
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "u_pool": {
       "label": "Masked Mean",
@@ -189,8 +186,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1294
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "u_proj": {
       "label": "Linear + LN",
@@ -200,8 +196,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1315
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "item_ns": {
       "label": "Item NS",
@@ -236,8 +231,7 @@
           "to": "i_proj",
           "kind": "data"
         }
-      ],
-      "detail": "ns_tokenizer"
+      ]
     },
     "i_emb": {
       "label": "Sparse Emb",
@@ -247,8 +241,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1245
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "i_pool": {
       "label": "Masked Mean",
@@ -257,8 +250,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1294
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "i_proj": {
       "label": "Linear + LN",
@@ -268,8 +260,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1315
-      },
-      "detail": "ns_tokenizer"
+      }
     },
     "user_dense": {
       "label": "UserDense",
@@ -332,8 +323,7 @@
         "family": "linear",
         "shape": "rect",
         "expandable": false
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "sum_61": {
       "label": "61 SUM",
@@ -345,8 +335,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1406
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "ads_87": {
       "label": "87 Ads",
@@ -358,8 +347,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1407
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "stat_62_66": {
       "label": "62-66 Stat",
@@ -371,8 +359,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1408
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "quant_89_91": {
       "label": "89-91 Conv",
@@ -384,8 +371,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1338
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "ud_cat": {
       "label": "cat",
@@ -396,8 +382,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1452
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "ud_fuse": {
       "label": "Fuse Linear",
@@ -409,8 +394,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1414
-      },
-      "detail": "user_dense_fusion"
+      }
     },
     "ns_cat": {
       "label": "cat",
@@ -419,8 +403,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 2023
-      },
-      "detail": "ns_assembly"
+      }
     },
     "seq_enc": {
       "label": "Seq Encoder",
@@ -491,8 +474,7 @@
         "label": "Seq Encoder",
         "params": "4 domains",
         "family": "attention"
-      },
-      "detail": "seq_encoder"
+      }
     },
     "seq_emb": {
       "label": "Event + Cal",
@@ -510,8 +492,7 @@
         "label": "Event Emb",
         "params": "65 buckets",
         "family": "embedding"
-      },
-      "detail": "seq_encoder"
+      }
     },
     "rope_mha": {
       "label": "RoPE-MHA",
@@ -521,8 +502,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 121
-      },
-      "detail": "seq_encoder"
+      }
     },
     "seq_add1": {
       "label": "+",
@@ -531,8 +511,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 667
-      },
-      "detail": "seq_encoder"
+      }
     },
     "seq_ffn": {
       "label": "SwiGLU",
@@ -542,8 +521,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 104
-      },
-      "detail": "seq_encoder"
+      }
     },
     "seq_add2": {
       "label": "+",
@@ -552,8 +530,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 667
-      },
-      "detail": "seq_encoder"
+      }
     },
     "query_gen": {
       "label": "QueryGen",
@@ -627,8 +604,7 @@
             "kind": "data"
           }
         ]
-      },
-      "detail": "query_gen"
+      }
     },
     "q_short": {
       "label": "Short 10%",
@@ -639,8 +615,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 533
-      },
-      "detail": "query_gen"
+      }
     },
     "q_mid": {
       "label": "Mid 70%",
@@ -651,8 +626,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 533
-      },
-      "detail": "query_gen"
+      }
     },
     "q_long": {
       "label": "Full 100%",
@@ -661,8 +635,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 533
-      },
-      "detail": "query_gen"
+      }
     },
     "ns_ctx": {
       "label": "NS Ctx",
@@ -671,8 +644,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 533
-      },
-      "detail": "query_gen"
+      }
     },
     "q_proj": {
       "label": "Linear",
@@ -684,8 +656,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 533
-      },
-      "detail": "query_gen"
+      }
     },
     "q_proj_base": {
       "label": "Linear",
@@ -760,8 +731,7 @@
           "to": "q_boost",
           "kind": "data"
         }
-      ],
-      "detail": "hyformer_block"
+      ]
     },
     "hy_ln": {
       "label": "LN",
@@ -770,8 +740,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1024
-      },
-      "detail": "hyformer_block"
+      }
     },
     "q_decode": {
       "label": "CrossAttn",
@@ -838,8 +807,7 @@
         "label": "CrossAttn",
         "params": "4h × 16",
         "family": "attention"
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_qkv": {
       "label": "Q K V",
@@ -849,8 +817,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 276
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_score": {
       "label": "QK / sqrt(16)",
@@ -860,8 +827,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 276
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_mask": {
       "label": "Mask",
@@ -878,8 +844,7 @@
         "label": "Mask",
         "params": "pad only",
         "family": "structure"
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_nan": {
       "label": "All-Pad Guard",
@@ -893,8 +858,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 276
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_sm": {
       "label": "Softmax",
@@ -903,8 +867,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 276
-      },
-      "detail": "cross_attn"
+      }
     },
     "ca_av": {
       "label": "Attn @ V",
@@ -914,8 +877,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 276
-      },
-      "detail": "cross_attn"
+      }
     },
     "hy_add1": {
       "label": "+",
@@ -924,8 +886,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1024
-      },
-      "detail": "hyformer_block"
+      }
     },
     "tok_cat": {
       "label": "cat",
@@ -934,8 +895,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1024
-      },
-      "detail": "hyformer_block"
+      }
     },
     "rankmixer": {
       "label": "RankMixer",
@@ -1043,8 +1003,7 @@
             "side": "left"
           }
         ]
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_ln": {
       "label": "LN",
@@ -1053,8 +1012,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 414
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_tmix": {
       "label": "TokenMix",
@@ -1064,8 +1022,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 398
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_add0": {
       "label": "+",
@@ -1074,8 +1031,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 414
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_ln2": {
       "label": "LN",
@@ -1084,8 +1040,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 414
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_pffn": {
       "label": "P-FFN",
@@ -1095,8 +1050,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 414
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "rm_add": {
       "label": "+",
@@ -1105,8 +1059,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 414
-      },
-      "detail": "rankmixer_block"
+      }
     },
     "q_boost": {
       "label": "Boost",
@@ -1116,8 +1069,7 @@
       "source": {
         "file": "TAAC26/Train/model.py",
         "line": 1024
-      },
-      "detail": "hyformer_block"
+      }
     },
     "cls_head": {
       "label": "Head",
@@ -1170,8 +1122,7 @@
         "label": "Training",
         "params": "BCE · Reinit",
         "family": "structure"
-      },
-      "detail": "train_recipe"
+      }
     },
     "focal_loss": {
       "label": "Focal Loss",
@@ -1189,8 +1140,7 @@
         "label": "BCE Loss",
         "params": "logits",
         "family": "activation"
-      },
-      "detail": "train_recipe"
+      }
     },
     "dual_opt": {
       "label": "Dual Opt",
@@ -1200,8 +1150,7 @@
       "source": {
         "file": "TAAC26/Train/trainer.py",
         "line": 93
-      },
-      "detail": "train_recipe"
+      }
     },
     "ema_reinit": {
       "label": "EMA + Reinit",
@@ -1219,11 +1168,356 @@
         "label": "Sparse Reinit",
         "params": "epoch reset",
         "family": "conv"
-      },
-      "detail": "train_recipe"
+      }
     }
   },
   "code": [
+    {
+      "text": "class UserDenseFusionTokenizer(nn.Module):",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "user_dense"
+      ],
+      "jump": {
+        "file": "TAAC26/Train/model.py",
+        "line": 1360
+      }
+    },
+    {
+      "text": "    def forward(self, user_dense):",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "user_dense"
+      ]
+    },
+    {
+      "text": "        h_sum = self._sum_head(slice_61)             # (B, 64)",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "sum_61"
+      ]
+    },
+    {
+      "text": "        h_ads = self._ads_head(slice_87)             # (B, 64)",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "ads_87"
+      ]
+    },
+    {
+      "text": "        h_stat = self._stat_head(slice_62_66)        # (B, 64)",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "stat_62_66"
+      ]
+    },
+    {
+      "text": "        h_q = self._quantile_head(pack_89_91)        # (B, 64) Conv1d",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "quant_89_91"
+      ],
+      "jump": {
+        "file": "TAAC26/Train/model.py",
+        "line": 1338
+      }
+    },
+    {
+      "text": "        fused = torch.cat([h_stat, h_q, h_ads, h_sum], dim=-1)  # (B, 256)",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "ud_cat"
+      ]
+    },
+    {
+      "text": "        return F.silu(self._fuse_proj(fused)).unsqueeze(1)      # (B, 1, 64)",
+      "mod": "user_dense_fusion",
+      "when": "on",
+      "nodeIds": [
+        "ud_fuse"
+      ]
+    },
+    {
+      "text": "class FlatUserDenseTokenizer(nn.Module):       # Baseline",
+      "mod": "user_dense_fusion",
+      "when": "off",
+      "nodeIds": [
+        "user_dense"
+      ]
+    },
+    {
+      "text": "    def forward(self, user_dense):",
+      "mod": "user_dense_fusion",
+      "when": "off",
+      "nodeIds": [
+        "user_dense"
+      ]
+    },
+    {
+      "text": "        return self.proj(user_dense).unsqueeze(1)    # (B, 1, 64) flat",
+      "mod": "user_dense_fusion",
+      "when": "off",
+      "nodeIds": [
+        "user_dense"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class CrossAttention(nn.Module):",
+      "nodeIds": [
+        "q_decode"
+      ],
+      "jump": {
+        "file": "TAAC26/Train/model.py",
+        "line": 248
+      }
+    },
+    {
+      "text": "    def forward(self, q, kv, mask):",
+      "nodeIds": [
+        "q_decode"
+      ]
+    },
+    {
+      "text": "        # q: (B, 4, 3, 16), kv: (B, 4, L_k+1, 16)  [+ TimeKV]",
+      "mod": "time_kv_guard",
+      "when": "on",
+      "nodeIds": [
+        "ca_qkv",
+        "q_decode"
+      ]
+    },
+    {
+      "text": "        # q: (B, 4, L_q, 16), kv: (B, 4, L_k, 16)  [L_k <= 512]",
+      "mod": "time_kv_guard",
+      "when": "off",
+      "nodeIds": [
+        "ca_qkv",
+        "q_decode"
+      ]
+    },
+    {
+      "text": "        scores = (q @ k.transpose(-2, -1)) / math.sqrt(16)",
+      "nodeIds": [
+        "ca_score"
+      ]
+    },
+    {
+      "text": "        scores = scores.masked_fill(mask, -1e9)      # view + pad mask",
+      "mod": "multi_scale_q",
+      "when": "on",
+      "nodeIds": [
+        "ca_mask"
+      ]
+    },
+    {
+      "text": "        scores = scores.masked_fill(mask, -1e9)      # pad mask only",
+      "mod": "multi_scale_q",
+      "when": "off",
+      "nodeIds": [
+        "ca_mask"
+      ]
+    },
+    {
+      "text": "        all_pad = mask.all(dim=-1, keepdim=True)     # cold-start guard",
+      "mod": "time_kv_guard",
+      "when": "on",
+      "nodeIds": [
+        "ca_nan"
+      ]
+    },
+    {
+      "text": "        scores = scores.masked_fill(all_pad, 0.0)",
+      "mod": "time_kv_guard",
+      "when": "on",
+      "nodeIds": [
+        "ca_nan"
+      ]
+    },
+    {
+      "text": "        attn = torch.softmax(scores, dim=-1).masked_fill(all_pad, 0.0)",
+      "mod": "time_kv_guard",
+      "when": "on",
+      "nodeIds": [
+        "ca_sm",
+        "ca_nan"
+      ]
+    },
+    {
+      "text": "        attn = torch.softmax(scores, dim=-1)",
+      "mod": "time_kv_guard",
+      "when": "off",
+      "nodeIds": [
+        "ca_sm"
+      ]
+    },
+    {
+      "text": "        return self.w_o((attn @ v).transpose(1, 2).reshape(B, -1, 64))",
+      "nodeIds": [
+        "ca_av"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class RankMixerBlock(nn.Module):",
+      "nodeIds": [
+        "rankmixer"
+      ],
+      "jump": {
+        "file": "TAAC26/Train/model.py",
+        "line": 319
+      }
+    },
+    {
+      "text": "    def forward(self, x):",
+      "nodeIds": [
+        "rankmixer"
+      ]
+    },
+    {
+      "text": "        # x: (B, T=20, D=64); 64 % 20 != 0 -> auto degrade to ffn_only",
+      "mod": "multi_scale_q",
+      "when": "on",
+      "nodeIds": [
+        "rankmixer"
+      ]
+    },
+    {
+      "text": "        h = self.norm(x)                             # (B, 20, 64)",
+      "mod": "multi_scale_q",
+      "when": "on",
+      "nodeIds": [
+        "rm_ln"
+      ]
+    },
+    {
+      "text": "        return x + self.per_token_ffn(h)             # 20 x (64->256->64)",
+      "mod": "multi_scale_q",
+      "when": "on",
+      "nodeIds": [
+        "rm_pffn",
+        "rm_add"
+      ]
+    },
+    {
+      "text": "        # x: (B, T=16, D=64); 64 % 16 == 0 -> full TokenMix + P-FFN",
+      "mod": "multi_scale_q",
+      "when": "off",
+      "nodeIds": [
+        "rankmixer"
+      ]
+    },
+    {
+      "text": "        x = x + self.token_mix(self.norm1(x))        # (B, 16, 16, 4) -> T",
+      "mod": "multi_scale_q",
+      "when": "off",
+      "nodeIds": [
+        "rm_ln",
+        "rm_tmix",
+        "rm_add0"
+      ]
+    },
+    {
+      "text": "        return x + self.per_token_ffn(self.norm2(x)) # 16 x (64->256->64)",
+      "mod": "multi_scale_q",
+      "when": "off",
+      "nodeIds": [
+        "rm_ln2",
+        "rm_pffn",
+        "rm_add"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class MultiSeqHyFormerBlock(nn.Module):",
+      "nodeIds": [
+        "hyformer"
+      ],
+      "jump": {
+        "file": "TAAC26/Train/model.py",
+        "line": 940
+      }
+    },
+    {
+      "text": "    def forward(self, ns, qs, seqs, time_kvs, masks):",
+      "nodeIds": [
+        "hyformer"
+      ]
+    },
+    {
+      "text": "        qs = qs + self.cross_attn(self.ln(qs), seqs + time_kvs, masks)",
+      "mod": "time_kv_guard",
+      "when": "on",
+      "nodeIds": [
+        "hy_ln",
+        "q_decode",
+        "hy_add1"
+      ]
+    },
+    {
+      "text": "        qs = qs + self.cross_attn(self.ln(qs), seqs, masks)",
+      "mod": "time_kv_guard",
+      "when": "off",
+      "nodeIds": [
+        "hy_ln",
+        "q_decode",
+        "hy_add1"
+      ]
+    },
+    {
+      "text": "        tokens = torch.cat([ns, qs.reshape(B, 12, 64)], dim=1)  # (B, 20, 64)",
+      "mod": "multi_scale_q",
+      "when": "on",
+      "nodeIds": [
+        "tok_cat"
+      ]
+    },
+    {
+      "text": "        tokens = torch.cat([ns, qs.reshape(B, 4, 64)], dim=1)   # (B, 16, 64)",
+      "mod": "multi_scale_q",
+      "when": "off",
+      "nodeIds": [
+        "tok_cat"
+      ]
+    },
+    {
+      "text": "        tokens = self.rankmixer(tokens)",
+      "nodeIds": [
+        "rankmixer"
+      ]
+    },
+    {
+      "text": "        seqs = seqs + self.boost_proj(tokens[:, 8:])",
+      "nodeIds": [
+        "q_boost"
+      ]
+    },
+    {
+      "text": "        return tokens[:, :8], tokens[:, 8:], seqs",
+      "nodeIds": [
+        "hyformer"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
     {
       "text": "class PCVRHyFormer(nn.Module):",
       "nodeIds": [],
@@ -1237,136 +1531,64 @@
       "nodeIds": []
     },
     {
-      "text": "        user_ns = self.user_ns_tokenizer(inputs.user_int_feats)   # (B, 5, 64)",
+      "text": "        u_ns = self.user_ns(inputs.user_int_feats)              # (B, 5, 64)",
       "nodeIds": [
         "user_ns",
         "u_emb",
         "u_pool",
         "u_proj"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2026
-      }
+      ]
     },
     {
-      "text": "        item_ns = self.item_ns_tokenizer(inputs.item_int_feats)   # (B, 2, 64)",
+      "text": "        i_ns = self.item_ns(inputs.item_int_feats)              # (B, 2, 64)",
       "nodeIds": [
         "item_ns",
         "i_emb",
         "i_pool",
         "i_proj"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2027
-      }
+      ]
     },
     {
-      "text": "        user_dense_tok = self.user_dense_proj(inputs.user_dense_feats)  # 4-group fusion -> (B, 1, 64)",
-      "mod": "user_dense_fusion",
-      "when": "on",
-      "nodeIds": [
-        "user_dense",
-        "sum_61",
-        "ads_87",
-        "stat_62_66",
-        "quant_89_91",
-        "ud_cat",
-        "ud_fuse"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2031
-      }
-    },
-    {
-      "text": "        user_dense_tok = F.silu(self._fallback_dense(inputs.user_dense_feats)).unsqueeze(1)",
-      "mod": "user_dense_fusion",
-      "when": "off",
+      "text": "        d_ns = self.user_dense(inputs.user_dense_feats)         # (B, 1, 64)",
       "nodeIds": [
         "user_dense"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 1457
-      }
+      ]
     },
     {
-      "text": "        ns_tokens = torch.cat([user_ns, user_dense_tok, item_ns], dim=1)  # (B, 8, 64)",
-      "mod": "user_dense_fusion",
-      "when": "on",
+      "text": "        ns = torch.cat([u_ns, i_ns, d_ns], dim=1)               # (B, 8, 64)",
       "nodeIds": [
         "ns_tok",
         "ns_cat"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2038
-      }
+      ]
     },
     {
-      "text": "        ns_tokens = torch.cat([user_ns, user_dense_tok, item_ns], dim=1)  # (B, 8, 64)",
-      "mod": "user_dense_fusion",
-      "when": "off",
-      "nodeIds": [
-        "ns_tok",
-        "ns_cat"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2038
-      }
-    },
-    {
-      "text": "        time_tokens_list = self._build_domain_time_kv(inputs.hour, inputs.day_of_week, inputs.day_of_month)",
-      "mod": "time_kv_guard",
-      "when": "on",
-      "nodeIds": [
-        "q_decode",
-        "ca_qkv"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2041
-      }
-    },
-    {
-      "text": "        seq_tokens_list = [self._embed_seq_domain(inputs.seq_data[d], ..., inputs.seq_time_buckets[d]) for d in self.seq_domains]",
+      "text": "        seqs = self.seq_encoders(inputs.seq_data, cal_feats)    # + H/DoW/DoM",
       "mod": "seq_calendar",
       "when": "on",
       "nodeIds": [
         "seq_enc",
         "seq_emb",
         "rope_mha",
-        "seq_add1",
         "seq_ffn",
+        "seq_add1",
         "seq_add2"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2048
-      }
+      ]
     },
     {
-      "text": "        seq_tokens_list = [self._embed_seq_domain(inputs.seq_data[d], ...) for d in self.seq_domains]",
+      "text": "        seqs = self.seq_encoders(inputs.seq_data)               # 65 buckets",
       "mod": "seq_calendar",
       "when": "off",
       "nodeIds": [
         "seq_enc",
         "seq_emb",
         "rope_mha",
-        "seq_add1",
         "seq_ffn",
+        "seq_add1",
         "seq_add2"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2048
-      }
+      ]
     },
     {
-      "text": "        q_tokens_list = self.query_generator(ns_tokens, seq_tokens_list, seq_masks_list)  # 3x multi-scale Q",
+      "text": "        qs = self.query_gen(ns, seqs)                           # 10/70/100% + 3xDrop",
       "mod": "multi_scale_q",
       "when": "on",
       "nodeIds": [
@@ -1376,14 +1598,10 @@
         "q_long",
         "ns_ctx",
         "q_proj"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2058
-      }
+      ]
     },
     {
-      "text": "        q_tokens_list = self.query_generator(ns_tokens, seq_tokens_list, seq_masks_list)  # 4Q mean",
+      "text": "        qs = self.query_gen(ns, seqs)                           # 4Q mean + 1xDrop",
       "mod": "multi_scale_q",
       "when": "off",
       "nodeIds": [
@@ -1391,94 +1609,44 @@
         "q_long",
         "ns_ctx",
         "q_proj_base"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2058
-      }
+      ]
     },
     {
-      "text": "        for block in self.hyformer_blocks:  # 2x MultiSeqHyFormerBlock (CrossAttn + RankMixer)",
+      "text": "        for block in self.hyformer_blocks:                      # x 2 layers",
       "nodeIds": [
-        "hyformer",
-        "hy_ln",
-        "q_decode",
-        "hy_add1",
-        "tok_cat",
-        "rankmixer",
-        "q_boost",
-        "rm_ln",
-        "rm_pffn",
-        "rm_add",
-        "rm_tmix",
-        "rm_add0",
-        "rm_ln2"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2005
-      }
+        "hyformer"
+      ]
     },
     {
-      "text": "            curr_qs, curr_ns, curr_seqs, curr_masks = block(curr_qs, curr_ns, curr_seqs, curr_masks, time_tokens_list=time_tokens_list)",
-      "mod": "time_kv_guard",
-      "when": "on",
+      "text": "            ns, qs, seqs = block(ns, qs, seqs, time_kvs, masks)",
       "nodeIds": [
-        "hyformer",
-        "q_decode",
-        "rankmixer"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2005
-      }
+        "hyformer"
+      ]
     },
     {
-      "text": "            curr_qs, curr_ns, curr_seqs, curr_masks = block(curr_qs, curr_ns, curr_seqs, curr_masks)",
-      "mod": "time_kv_guard",
-      "when": "off",
-      "nodeIds": [
-        "hyformer",
-        "q_decode",
-        "rankmixer"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2005
-      }
-    },
-    {
-      "text": "        logits = self.output_proj(torch.cat(curr_qs, dim=1).view(B, -1))  # 1280 -> 1",
+      "text": "        logits = self.cls_head(torch.cat([ns, qs], 1).flatten(1))  # 1280 -> 1",
       "mod": "multi_scale_q",
       "when": "on",
       "nodeIds": [
         "cls_head"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2019
-      }
+      ]
     },
     {
-      "text": "        logits = self.output_proj(torch.cat(curr_qs, dim=1).view(B, -1))  # 1024 -> 1",
+      "text": "        logits = self.cls_head(torch.cat([ns, qs], 1).flatten(1))  # 1024 -> 1",
       "mod": "multi_scale_q",
       "when": "off",
       "nodeIds": [
         "cls_head"
-      ],
-      "jump": {
-        "file": "TAAC26/Train/model.py",
-        "line": 2019
-      }
+      ]
     },
     {
-      "text": "        prob = torch.sigmoid(logits)  # pCVR",
+      "text": "        prob = torch.sigmoid(logits)                            # pCVR",
       "nodeIds": [
         "sig"
       ]
     },
     {
-      "text": "        loss = sigmoid_focal_loss(logits, label, alpha=self.focal_alpha, gamma=self.focal_gamma)",
+      "text": "        loss = sigmoid_focal_loss(logits, y, alpha=0.25, gamma=2.0)",
       "mod": "focal_ema",
       "when": "on",
       "nodeIds": [
@@ -1491,7 +1659,7 @@
       }
     },
     {
-      "text": "        loss = F.binary_cross_entropy_with_logits(logits, label)",
+      "text": "        loss = F.binary_cross_entropy_with_logits(logits, y)",
       "mod": "focal_ema",
       "when": "off",
       "nodeIds": [
@@ -1504,7 +1672,7 @@
       }
     },
     {
-      "text": "        self.sparse_optimizer.step(); self.dense_optimizer.step(); self._refresh_weight_average()",
+      "text": "        # Dual Opt: Sparse Adagrad + Dense AdamW + Dense EMA (0.999) + Reinit",
       "mod": "focal_ema",
       "when": "on",
       "nodeIds": [
@@ -1513,11 +1681,11 @@
       ],
       "jump": {
         "file": "TAAC26/Train/trainer.py",
-        "line": 162
+        "line": 93
       }
     },
     {
-      "text": "        self.sparse_optimizer.step(); self.dense_optimizer.step()",
+      "text": "        # Dual Opt: Sparse Adagrad + Dense AdamW + Sparse Reinit",
       "mod": "focal_ema",
       "when": "off",
       "nodeIds": [
@@ -1529,712 +1697,5 @@
         "line": 93
       }
     }
-  ],
-  "snippets": {
-    "ns_assembly": {
-      "title": "PCVRHyFormer · NS Token Concatenation",
-      "file": "TAAC26/Train/model.py",
-      "line": 2026,
-      "startLine": 2026,
-      "lines": [
-        {
-          "text": "user_ns = self.user_ns_tokenizer(inputs.user_int_feats)   # (B, 5, 64)",
-          "line": 2026,
-          "nodeIds": [
-            "user_ns"
-          ]
-        },
-        {
-          "text": "item_ns = self.item_ns_tokenizer(inputs.item_int_feats)   # (B, 2, 64)",
-          "line": 2027,
-          "nodeIds": [
-            "item_ns"
-          ]
-        },
-        {
-          "text": "user_dense_tok = self.user_dense_proj(inputs.user_dense_feats)  # (B, 1, 64)",
-          "line": 2031,
-          "nodeIds": [
-            "user_dense"
-          ]
-        },
-        {
-          "text": "ns_tokens = torch.cat(ns_parts, dim=1)  # (B, num_ns, 64)",
-          "line": 2038,
-          "nodeIds": [
-            "ns_tok",
-            "ns_cat"
-          ]
-        }
-      ]
-    },
-    "ns_tokenizer": {
-      "title": "RankMixerNSTokenizer.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 1294,
-      "startLine": 1294,
-      "lines": [
-        {
-          "text": "def forward(self, int_feats: torch.Tensor) -> torch.Tensor:",
-          "line": 1294,
-          "nodeIds": [
-            "user_ns",
-            "item_ns"
-          ]
-        },
-        {
-          "text": "    for fid_idx in group:",
-          "line": 1306,
-          "nodeIds": [
-            "u_emb",
-            "i_emb"
-          ]
-        },
-        {
-          "text": "        emb_real_idx = self._emb_index[fid_idx]",
-          "line": 1308,
-          "nodeIds": [
-            "u_emb",
-            "i_emb"
-          ]
-        },
-        {
-          "text": "        vals = int_feats[:, offset:offset + length].long()",
-          "line": 1316,
-          "nodeIds": [
-            "u_pool",
-            "i_pool"
-          ]
-        },
-        {
-          "text": "        mask = (vals != 0).float().unsqueeze(-1)",
-          "line": 1318,
-          "nodeIds": [
-            "u_pool",
-            "i_pool"
-          ]
-        },
-        {
-          "text": "        fid_emb = (emb_all * mask).sum(dim=1) / count",
-          "line": 1320,
-          "nodeIds": [
-            "u_pool",
-            "i_pool"
-          ]
-        },
-        {
-          "text": "    chunks = cat_emb.split(self.chunk_dim, dim=-1)",
-          "line": 1330,
-          "nodeIds": [
-            "u_proj",
-            "i_proj"
-          ]
-        },
-        {
-          "text": "    tokens.append(F.silu(proj(chunk)).unsqueeze(1))",
-          "line": 1333,
-          "nodeIds": [
-            "u_proj",
-            "i_proj"
-          ]
-        },
-        {
-          "text": "    return torch.cat(tokens, dim=1)",
-          "line": 1335,
-          "nodeIds": [
-            "u_proj",
-            "i_proj"
-          ]
-        }
-      ]
-    },
-    "user_dense_fusion": {
-      "title": "UserDenseFusionTokenizer.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 1452,
-      "startLine": 1452,
-      "lines": [
-        {
-          "text": "def forward(self, user_dense: torch.Tensor) -> torch.Tensor:",
-          "line": 1452,
-          "nodeIds": [
-            "user_dense"
-          ]
-        },
-        {
-          "text": "    user_dense = torch.nan_to_num(user_dense, nan=0.0, posinf=0.0, neginf=0.0)",
-          "line": 1454,
-          "nodeIds": [
-            "user_dense"
-          ]
-        },
-        {
-          "text": "    return F.silu(self._fallback_dense(user_dense)).unsqueeze(1)",
-          "line": 1457,
-          "nodeIds": [
-            "user_dense"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "off"
-        },
-        {
-          "text": "    stat_fp32 = torch.log1p(torch.clamp(stat_v.float(), min=0.0, max=1_500_000_000.0))",
-          "line": 1464,
-          "nodeIds": [
-            "stat_62_66"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        },
-        {
-          "text": "    stat_repr = F.silu(self._stat_head(stat_fp32.to(dtype=stat_v.dtype)))",
-          "line": 1469,
-          "nodeIds": [
-            "stat_62_66"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        },
-        {
-          "text": "    quantile_repr = F.silu(self._quantile_head(self._pack_quantile_tracks(user_dense)))",
-          "line": 1473,
-          "nodeIds": [
-            "quant_89_91"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1338
-          }
-        },
-        {
-          "text": "    ads_repr = F.silu(self._ads_head(F.normalize(ads_v, p=2, dim=-1, eps=1e-6)))",
-          "line": 1477,
-          "nodeIds": [
-            "ads_87"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        },
-        {
-          "text": "    sum_repr = F.silu(self._sum_head(F.normalize(sum_v, p=2, dim=-1, eps=1e-6)))",
-          "line": 1484,
-          "nodeIds": [
-            "sum_61"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        },
-        {
-          "text": "    merged = torch.cat([sum_repr, ads_repr, stat_repr, quantile_repr], dim=-1)",
-          "line": 1489,
-          "nodeIds": [
-            "ud_cat"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        },
-        {
-          "text": "    return F.silu(self._fuse_proj(merged)).unsqueeze(1)",
-          "line": 1491,
-          "nodeIds": [
-            "ud_fuse"
-          ],
-          "mod": "user_dense_fusion",
-          "when": "on"
-        }
-      ]
-    },
-    "seq_encoder": {
-      "title": "Sequence Emb + TransformerEncoder.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 667,
-      "startLine": 667,
-      "lines": [
-        {
-          "text": "token_emb = F.gelu(proj(cat_emb)) + self.time_embedding(time_bucket_ids)",
-          "line": 1957,
-          "nodeIds": [
-            "seq_emb"
-          ],
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1957
-          }
-        },
-        {
-          "text": "cal_tok = self.hour_embeddings[i](hour) + self.dow_embeddings[i](day_of_week) + self.dom_embeddings[i](day_of_month)",
-          "line": 1918,
-          "nodeIds": [
-            "seq_emb"
-          ],
-          "mod": "seq_calendar",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1918
-          }
-        },
-        {
-          "text": "residual = x",
-          "line": 686,
-          "nodeIds": [
-            "rope_mha"
-          ]
-        },
-        {
-          "text": "x = self.norm1(x)",
-          "line": 687,
-          "nodeIds": [
-            "rope_mha"
-          ]
-        },
-        {
-          "text": "x, _ = self.self_attn(x, x, x, key_padding_mask=key_padding_mask, rope_cos=rope_cos, rope_sin=rope_sin)",
-          "line": 688,
-          "nodeIds": [
-            "rope_mha"
-          ]
-        },
-        {
-          "text": "x = residual + x",
-          "line": 696,
-          "nodeIds": [
-            "seq_add1"
-          ]
-        },
-        {
-          "text": "residual = x",
-          "line": 699,
-          "nodeIds": [
-            "seq_ffn"
-          ]
-        },
-        {
-          "text": "x = self.ffn(self.norm2(x))",
-          "line": 700,
-          "nodeIds": [
-            "seq_ffn"
-          ]
-        },
-        {
-          "text": "return residual + x, key_padding_mask",
-          "line": 702,
-          "nodeIds": [
-            "seq_add2"
-          ]
-        }
-      ]
-    },
-    "query_gen": {
-      "title": "MultiSeqQueryGenerator.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 533,
-      "startLine": 554,
-      "lines": [
-        {
-          "text": "for i in range(self.num_sequences):",
-          "line": 554,
-          "nodeIds": [
-            "query_gen"
-          ]
-        },
-        {
-          "text": "    valid_mask = ~seq_padding_masks[i]",
-          "line": 556,
-          "nodeIds": [
-            "query_gen"
-          ]
-        },
-        {
-          "text": "    cutoff_0 = torch.ceil(valid_len * 0.10).long().clamp(min=1)",
-          "line": 521,
-          "nodeIds": [
-            "q_short"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 521
-          }
-        },
-        {
-          "text": "    cutoff_1 = torch.ceil(valid_len * 0.70).long().clamp(min=1)",
-          "line": 522,
-          "nodeIds": [
-            "q_mid"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 522
-          }
-        },
-        {
-          "text": "    cutoff_2 = valid_len.long().clamp(min=1)",
-          "line": 523,
-          "nodeIds": [
-            "q_long"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 523
-          }
-        },
-        {
-          "text": "    pooled_list = [self._pool_valid_tokens(seq_tokens_list[i], m) for m in self._prefix_horizon_masks(valid_mask)]",
-          "line": 571,
-          "nodeIds": [
-            "q_short",
-            "q_mid",
-            "q_long"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on"
-        },
-        {
-          "text": "    seq_pooled = (seq_tokens_list[i] * valid_mask.unsqueeze(-1)).sum(1) / valid_mask.sum(1, keepdim=True).clamp(min=1)",
-          "line": 559,
-          "nodeIds": [
-            "q_long"
-          ],
-          "mod": "multi_scale_q",
-          "when": "off"
-        },
-        {
-          "text": "    global_info = self.global_info_norm(torch.cat([ns_flat, seq_pooled], dim=-1))",
-          "line": 578,
-          "nodeIds": [
-            "ns_ctx"
-          ]
-        },
-        {
-          "text": "    queries = [self.query_ffns_per_seq[i][q](global_info) for q in range(self.num_queries)]",
-          "line": 580,
-          "nodeIds": [
-            "q_proj"
-          ]
-        },
-        {
-          "text": "    q_tokens_list.append(torch.stack(queries, dim=1))",
-          "line": 581,
-          "nodeIds": [
-            "q_proj"
-          ]
-        }
-      ]
-    },
-    "cross_attn": {
-      "title": "RoPEMultiheadAttention.forward (CrossAttn)",
-      "file": "TAAC26/Train/model.py",
-      "line": 186,
-      "startLine": 189,
-      "lines": [
-        {
-          "text": "if time_tokens_list is not None:",
-          "line": 1077,
-          "nodeIds": [
-            "q_decode",
-            "ca_qkv"
-          ],
-          "mod": "time_kv_guard",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1077
-          }
-        },
-        {
-          "text": "    kv = torch.cat([kv, time_tokens_list[i]], dim=1)",
-          "line": 1078,
-          "nodeIds": [
-            "ca_qkv"
-          ],
-          "mod": "time_kv_guard",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1078
-          }
-        },
-        {
-          "text": "Q = self.W_q(query).view(B, Lq, self.num_heads, self.head_dim).transpose(1, 2)",
-          "line": 190,
-          "nodeIds": [
-            "ca_qkv"
-          ]
-        },
-        {
-          "text": "K = apply_rope_to_tensor(self.W_k(key).view(B, Lk, self.num_heads, self.head_dim).transpose(1, 2), rope_cos, rope_sin)",
-          "line": 191,
-          "nodeIds": [
-            "ca_qkv"
-          ]
-        },
-        {
-          "text": "V = self.W_v(value).view(B, Lk, self.num_heads, self.head_dim).transpose(1, 2)",
-          "line": 192,
-          "nodeIds": [
-            "ca_qkv"
-          ]
-        },
-        {
-          "text": "for q_idx, view_valid in enumerate(self._prefix_horizon_masks(base_valid)):",
-          "line": 1089,
-          "nodeIds": [
-            "ca_mask"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 1089
-          }
-        },
-        {
-          "text": "sdpa_attn_mask = (~key_padding_mask.unsqueeze(1).unsqueeze(2)).expand(B, self.num_heads, Lq, Lk)",
-          "line": 215,
-          "nodeIds": [
-            "ca_mask"
-          ]
-        },
-        {
-          "text": "out = F.scaled_dot_product_attention(Q, K, V, attn_mask=sdpa_attn_mask, dropout_p=dropout_p)",
-          "line": 230,
-          "nodeIds": [
-            "ca_score",
-            "ca_sm"
-          ]
-        },
-        {
-          "text": "out = torch.nan_to_num(out, nan=0.0)",
-          "line": 237,
-          "nodeIds": [
-            "ca_nan"
-          ]
-        },
-        {
-          "text": "out = self.W_o(out.transpose(1, 2).contiguous().view(B, Lq, self.d_model) * torch.sigmoid(self.W_g(query)))",
-          "line": 240,
-          "nodeIds": [
-            "ca_av"
-          ]
-        }
-      ]
-    },
-    "rankmixer_block": {
-      "title": "RankMixerBlock.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 414,
-      "startLine": 423,
-      "lines": [
-        {
-          "text": "if self.mode == 'full':",
-          "line": 427,
-          "nodeIds": [
-            "rankmixer",
-            "rm_tmix"
-          ],
-          "mod": "multi_scale_q",
-          "when": "off"
-        },
-        {
-          "text": "    Q_hat = self.token_mixing(Q)",
-          "line": 428,
-          "nodeIds": [
-            "rm_tmix",
-            "rm_add0"
-          ],
-          "mod": "multi_scale_q",
-          "when": "off",
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 405
-          }
-        },
-        {
-          "text": "else:",
-          "line": 429,
-          "nodeIds": [
-            "rankmixer"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on"
-        },
-        {
-          "text": "    Q_hat = Q",
-          "line": 430,
-          "nodeIds": [
-            "rankmixer"
-          ],
-          "mod": "multi_scale_q",
-          "when": "on"
-        },
-        {
-          "text": "x = self.norm(Q_hat)",
-          "line": 432,
-          "nodeIds": [
-            "rm_ln",
-            "rm_ln2"
-          ]
-        },
-        {
-          "text": "x = self.dropout(F.gelu(self.fc1(x)))",
-          "line": 460,
-          "nodeIds": [
-            "rm_pffn"
-          ]
-        },
-        {
-          "text": "Q_e = self.fc2(x)",
-          "line": 463,
-          "nodeIds": [
-            "rm_pffn"
-          ]
-        },
-        {
-          "text": "return self.post_norm(Q + Q_e)",
-          "line": 466,
-          "nodeIds": [
-            "rm_add"
-          ]
-        }
-      ]
-    },
-    "hyformer_block": {
-      "title": "MultiSeqHyFormerBlock.forward",
-      "file": "TAAC26/Train/model.py",
-      "line": 1024,
-      "startLine": 1057,
-      "lines": [
-        {
-          "text": "next_seq_i, mask_i = self.seq_encoders[i](seq_tokens_list[i], seq_padding_masks[i], rope_cos=rc, rope_sin=rs)",
-          "line": 1063,
-          "nodeIds": [
-            "hyformer"
-          ]
-        },
-        {
-          "text": "query = self.norm_q(query)",
-          "line": 299,
-          "nodeIds": [
-            "hy_ln"
-          ],
-          "jump": {
-            "file": "TAAC26/Train/model.py",
-            "line": 299
-          }
-        },
-        {
-          "text": "decoded_q_i = self.cross_attns[i](q_tokens_list[i], kv, kv_mask, rope_cos=rc, rope_sin=rs)",
-          "line": 1106,
-          "nodeIds": [
-            "q_decode",
-            "hy_add1"
-          ]
-        },
-        {
-          "text": "combined = torch.cat(decoded_qs + [ns_tokens], dim=1)",
-          "line": 1113,
-          "nodeIds": [
-            "tok_cat"
-          ]
-        },
-        {
-          "text": "boosted = self.mixer(combined)",
-          "line": 1116,
-          "nodeIds": [
-            "rankmixer"
-          ]
-        },
-        {
-          "text": "next_q_list.append(boosted[:, offset:offset + Nq, :])",
-          "line": 1122,
-          "nodeIds": [
-            "q_boost"
-          ]
-        },
-        {
-          "text": "next_ns = boosted[:, offset:, :]",
-          "line": 1124,
-          "nodeIds": [
-            "q_boost"
-          ]
-        }
-      ]
-    },
-    "train_recipe": {
-      "title": "DualOpt · Focal Loss · Dense-Only EMA",
-      "file": "TAAC26/Train/trainer.py",
-      "line": 84,
-      "startLine": 93,
-      "lines": [
-        {
-          "text": "self.sparse_optimizer = torch.optim.Adagrad(sparse_params, lr=sparse_lr, weight_decay=sparse_weight_decay)",
-          "line": 93,
-          "nodeIds": [
-            "dual_opt"
-          ]
-        },
-        {
-          "text": "self.dense_optimizer = torch.optim.AdamW(dense_params, lr=lr, betas=(0.9, 0.98))",
-          "line": 96,
-          "nodeIds": [
-            "dual_opt"
-          ]
-        },
-        {
-          "text": "sparse_ptrs = {p.data_ptr() for p in _model.get_sparse_params()}",
-          "line": 160,
-          "nodeIds": [
-            "ema_reinit"
-          ],
-          "mod": "focal_ema",
-          "when": "on"
-        },
-        {
-          "text": "if epoch >= self.reinit_sparse_after_epoch: self._reinit_sparse_embeddings()",
-          "line": 688,
-          "nodeIds": [
-            "ema_reinit"
-          ],
-          "jump": {
-            "file": "TAAC26/Train/trainer.py",
-            "line": 688
-          }
-        },
-        {
-          "text": "loss = alpha_t * ((1 - p_t) ** gamma) * F.binary_cross_entropy_with_logits(logits, targets, reduction='none')",
-          "line": 283,
-          "nodeIds": [
-            "focal_loss"
-          ],
-          "mod": "focal_ema",
-          "when": "on",
-          "jump": {
-            "file": "TAAC26/Train/utils.py",
-            "line": 283
-          }
-        },
-        {
-          "text": "loss = F.binary_cross_entropy_with_logits(logits, label)",
-          "line": 766,
-          "nodeIds": [
-            "focal_loss"
-          ],
-          "mod": "focal_ema",
-          "when": "off",
-          "jump": {
-            "file": "TAAC26/Train/trainer.py",
-            "line": 766
-          }
-        }
-      ]
-    }
-  }
+  ]
 }
