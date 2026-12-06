@@ -31,7 +31,8 @@ body {
 }
 
 .left-pane {
-  width: 50%;
+  width: var(--left-w, 50%);
+  flex: 0 0 auto;
   background: #ffffff;
   outline: none;
   user-select: none;
@@ -61,21 +62,131 @@ body {
 
 .right-pane {
   flex: 1 1 50%;
+  min-width: 180px;
   background: #ffffff;
   overflow: auto;
 }
 
-.right-pane::-webkit-scrollbar {
+.detail-only {
+  display: none;
+}
+
+.split-row.has-detail .detail-only {
+  display: block;
+}
+
+.split-row.has-detail .splitter.detail-only {
+  display: block;
+}
+
+.split-row.has-detail .left-pane {
+  width: var(--detail-left-w, 40%);
+  flex: 0 0 auto;
+}
+
+.split-row.has-detail .right-pane {
+  flex: 0 0 auto;
+  width: var(--detail-mid-w, 28%);
+}
+
+.detail-pane {
+  flex: 1 1 0%;
+  min-width: 220px;
+  background: #fafbfc;
+  overflow: auto;
+}
+
+.pane-header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #eef0f3;
+}
+
+.code-pane-header {
+  display: none;
+}
+
+.split-row.has-detail .code-pane-header {
+  display: flex;
+}
+
+.pane-title {
+  font-family: "SF Mono", Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #57606a;
+  letter-spacing: 0.01em;
+}
+
+.detail-header {
+  background: rgba(250, 251, 252, 0.96);
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.detail-title {
+  font-family: "SF Mono", Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1f2328;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-jump {
+  opacity: 1 !important;
+  margin-left: 0 !important;
+  font-family: "SF Mono", Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
+}
+
+.detail-close {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #6e7781;
+  font-size: 16px;
+  line-height: 22px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.detail-close:hover {
+  background: #eaeef2;
+  color: #1f2328;
+}
+
+.right-pane::-webkit-scrollbar,
+.detail-pane::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-.right-pane::-webkit-scrollbar-thumb {
+.right-pane::-webkit-scrollbar-thumb,
+.detail-pane::-webkit-scrollbar-thumb {
   background: #d8dee4;
   border-radius: 4px;
 }
 
-.right-pane::-webkit-scrollbar-thumb:hover {
+.right-pane::-webkit-scrollbar-thumb:hover,
+.detail-pane::-webkit-scrollbar-thumb:hover {
   background: #afb8c1;
 }
 
